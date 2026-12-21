@@ -1,0 +1,23 @@
+---
+import Seite from '../layouts/Seite.astro';
+import { ausbildung, zertifikate } from '../data/profil';
+---
+<Seite titel="Werdegang">
+  <h1>Werdegang</h1>
+  <section>
+    <h2>Ausbildung</h2>
+    <ul class="liste">
+      {ausbildung.map((e) => (
+        <li><p class="meta">{e.zeitraum}</p><h3>{e.titel}</h3><p>{e.details}</p></li>
+      ))}
+    </ul>
+  </section>
+  <section>
+    <h2>Zertifikate und Badges</h2>
+    <ul class="liste">
+      {zertifikate.map((z) => (
+        <li><h3>{z.titel}</h3><p class="meta">{z.jahr}</p>{z.link && <a href={z.link}>Nachweis ansehen</a>}</li>
+      ))}
+    </ul>
+  </section>
+</Seite>

@@ -1,0 +1,42 @@
+---
+import '../styles/global.css';
+import { profil } from '../data/profil';
+
+interface Props { titel: string; beschreibung?: string }
+const { titel, beschreibung = `Portfolio von ${profil.name}` } = Astro.props;
+
+const navigation = [
+  { href: '/', text: 'Start' },
+  { href: '/projekte/', text: 'Projekte' },
+  { href: '/werdegang/', text: 'Werdegang' },
+  { href: '/kontakt/', text: 'Kontakt' },
+];
+const pfad = Astro.url.pathname;
+const aktiv = (href: string) => (href === '/' ? pfad === '/' : pfad.startsWith(href));
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={beschreibung} />
+    <title>{titel} · {profil.name}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="sprung" href="#inhalt">Zum Inhalt</a>
+    <header class="breite">
+      <a class="name" href="/">{profil.name}</a>
+      <nav aria-label="Hauptnavigation">
+        {navigation.map((n) => (
+          <a href={n.href} aria-current={aktiv(n.href) ? 'page' : undefined}>{n.text}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="inhalt" class="breite"><slot /></main>
+    <footer class="breite">
+      <span>© {new Date().getFullYear()} {profil.name}</span>
+      <a href="/impressum/">Impressum</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Seite from '../../layouts/Seite.astro';
+
+export async function getStaticPaths() {
+  const projekte = await getCollection('projekte');
+  return projekte.map((projekt) => ({ params: { id: projekt.id }, props: { projekt } }));
+}
+
+const { projekt } = Astro.props;
+const { data } = projekt;
+const { Content } = await render(projekt);
+---
+<Seite titel={data.titel} beschreibung={data.kurz}>
+  <p><a href="/projekte/">← Alle Projekte</a></p>
+  <h1>{data.titel}</h1>
+  <p class="untertitel">{data.kurz}</p>
+  <p class="meta">Status: {data.status}</p>
+  <ul class="tags">{data.technologien.map((t) => <li>{t}</li>)}</ul>
+  {data.bild
+    ? <Image src={data.bild} alt={data.bildText ?? data.titel} widths={[400, 800, 1200]} sizes="(max-width: 46rem) 100vw, 44rem" />
+    : <div class="bild-fehlt">Bild folgt</div>}
+  <Content />
+  <p>{data.repo ? <a href={data.repo}>Code auf GitHub</a> : 'Der Code ist nicht öffentlich.'}</p>
+</Seite>

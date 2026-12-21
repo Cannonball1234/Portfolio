@@ -1,0 +1,10 @@
+---
+import Seite from '../layouts/Seite.astro';
+import { profil } from '../data/profil';
+---
+<Seite titel="Kontakt">
+  <h1>Kontakt</h1>
+  {profil.email && <p>E-Mail: <a href={`mailto:${profil.email}`}>{profil.email}</a></p>}
+  {profil.github && <p>GitHub: <a href={profil.github}>{profil.github.replace('https://', '')}</a></p>}
+  {!profil.email && !profil.github && <p>TEXT: E-Mail und GitHub in profil.ts eintragen</p>}
+</Seite>

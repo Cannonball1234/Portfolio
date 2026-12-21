@@ -1,0 +1,54 @@
+/* Farben: hier ändern, dann ändert sich die ganze Seite */
+:root {
+  --hintergrund: #ffffff;
+  --flaeche: #f6f7f9;
+  --text: #1c1f23;
+  --grau: #5b6470;
+  --linie: #e2e5ea;
+  --akzent: #1f5fbf;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--hintergrund);
+  color: var(--text);
+  font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.breite { width: 100%; max-width: 46rem; margin-inline: auto; padding-inline: 1.25rem; }
+main { flex: 1; padding-block: 2.5rem 3rem; overflow-wrap: break-word; }
+
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--linie); }
+nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+header a { color: var(--grau); text-decoration: none; }
+header .name { color: var(--text); font-weight: 700; }
+nav a[aria-current="page"] { color: var(--akzent); border-bottom: 2px solid currentColor; }
+footer { display: flex; justify-content: space-between; padding-block: 1.25rem; border-top: 1px solid var(--linie); font-size: .9rem; color: var(--grau); }
+
+a { color: var(--akzent); }
+a:focus-visible { outline: 2px solid var(--akzent); outline-offset: 3px; }
+h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); line-height: 1.2; margin: 0 0 .5rem; }
+h2 { font-size: 1.35rem; margin: 2.5rem 0 .75rem; }
+h3 { font-size: 1.1rem; margin: 0 0 .25rem; }
+p { margin: 0 0 1rem; }
+img { max-width: 100%; height: auto; border: 1px solid var(--linie); border-radius: 8px; }
+
+.untertitel { font-size: 1.2rem; color: var(--grau); }
+.meta { color: var(--grau); font-size: .9rem; margin: 0; }
+
+.karten, .liste, .tags { list-style: none; padding: 0; }
+.karten { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.karten > li, .liste > li { border: 1px solid var(--linie); border-radius: 8px; padding: 1.25rem; }
+.liste { display: grid; gap: 1rem; }
+.liste p:last-child { margin: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 1rem; }
+.tags li { background: var(--flaeche); border-radius: 4px; padding: .1rem .55rem; font-size: .85rem; }
+.karten .tags { margin-bottom: 0; }
+.bild-fehlt { display: grid; place-items: center; aspect-ratio: 16 / 9; background: var(--flaeche); border: 1px dashed var(--linie); border-radius: 8px; color: var(--grau); margin-block: 1.5rem; }
+
+.sprung { position: absolute; left: -999rem; }
+.sprung:focus { left: 1rem; top: .5rem; background: var(--hintergrund); }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

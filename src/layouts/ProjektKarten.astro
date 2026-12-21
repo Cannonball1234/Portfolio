@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+const projekte = (await getCollection('projekte')).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
+---
+<ul class="karten">
+  {projekte.map(({ id, data }) => (
+    <li>
+      <h3><a href={`/projekte/${id}/`}>{data.titel}</a></h3>
+      <p>{data.kurz}</p>
+      <ul class="tags">{data.technologien.map((t) => <li>{t}</li>)}</ul>
+    </li>
+  ))}
+</ul>

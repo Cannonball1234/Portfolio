@@ -1,0 +1,12 @@
+---
+import Seite from '../layouts/Seite.astro';
+import { profil } from '../data/profil';
+---
+<Seite titel="Impressum">
+  <h1>Impressum</h1>
+  <p>Angaben gemäß § 25 Abs. 5 Mediengesetz</p>
+  <p>{profil.name}<br />{profil.wohnort}</p>
+  <h2>Datenschutz</h2>
+  <p>Diese Seite verwendet keine Cookies, keine Tracker und keine Schriftarten von fremden Servern.
+    Sie wird bei GitHub Pages gehostet. GitHub verarbeitet beim Aufruf technische Daten wie die IP-Adresse.</p>
+</Seite>

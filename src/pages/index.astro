@@ -1,0 +1,21 @@
+---
+import Seite from '../layouts/Seite.astro';
+import ProjektKarten from '../layouts/ProjektKarten.astro';
+import { profil } from '../data/profil';
+---
+<Seite titel="Start">
+  <h1>{profil.name}</h1>
+  <p class="untertitel">{profil.untertitel}</p>
+  <section>
+    <h2>Über mich</h2>
+    {profil.ueberMich.map((a) => <p>{a}</p>)}
+  </section>
+  <section>
+    <h2>Projekte</h2>
+    <ProjektKarten />
+  </section>
+  <section>
+    <h2>Ziele und Visionen</h2>
+    {profil.ziele.map((a) => <p>{a}</p>)}
+  </section>
+</Seite>
