@@ -20,6 +20,9 @@ const aktiv = (href: string) => (href === '/' ? pfad === '/' : pfad.startsWith(h
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={beschreibung} />
+    <script is:inline>
+      try { var t = localStorage.getItem('design'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
     <title>{titel} · {profil.name}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
@@ -31,6 +34,7 @@ const aktiv = (href: string) => (href === '/' ? pfad === '/' : pfad.startsWith(h
         {navigation.map((n) => (
           <a href={n.href} aria-current={aktiv(n.href) ? 'page' : undefined}>{n.text}</a>
         ))}
+        <button type="button" class="theme-knopf" id="theme-knopf">Dunkel</button>
       </nav>
     </header>
     <main id="inhalt" class="breite"><slot /></main>
@@ -39,4 +43,23 @@ const aktiv = (href: string) => (href === '/' ? pfad === '/' : pfad.startsWith(h
       <a href="/impressum/">Impressum</a>
     </footer>
   </body>
+    <script>
+    const knopf = document.getElementById('theme-knopf')!;
+    const wurzel = document.documentElement;
+    const istDunkel = () =>
+      wurzel.dataset.theme
+        ? wurzel.dataset.theme === 'dark'
+        : matchMedia('(prefers-color-scheme: dark)').matches;
+    const beschriften = () => {
+      knopf.textContent = istDunkel() ? 'Hell' : 'Dunkel';
+      knopf.setAttribute('aria-label', istDunkel() ? 'Helles Design einschalten' : 'Dunkles Design einschalten');
+    };
+    knopf.addEventListener('click', () => {
+      const neu = istDunkel() ? 'light' : 'dark';
+      wurzel.dataset.theme = neu;
+      try { localStorage.setItem('design', neu); } catch (e) {}
+      beschriften();
+    });
+    beschriften();
+  </script>
 </html>

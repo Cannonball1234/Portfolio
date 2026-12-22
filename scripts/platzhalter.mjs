@@ -11,7 +11,7 @@ let offen = 0;
 for (const datei of [...dateien('src/data'), ...dateien('src/content'), 'astro.config.mjs']) {
   readFileSync(datei, 'utf8').split('\n').forEach((zeile, i) => {
     if (zeile.trim().startsWith('//') || zeile.startsWith('#')) return;
-    if (zeile.includes('TEXT:') && !zeile.includes('"TEXT:"') || zeile.includes("site: 'https://DEIN-NAME")) {
+    if (zeile.includes('TEXT:') && !zeile.includes('"TEXT:"') || zeile.includes("site: 'https://cannonball1234.github.io'")) {
       console.log(`${datei}:${i + 1}  ${zeile.trim()}`);
       offen++;
     }

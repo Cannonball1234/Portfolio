@@ -1,4 +1,3 @@
-/* Farben: hier ändern, dann ändert sich die ganze Seite */
 :root {
   --hintergrund: #ffffff;
   --flaeche: #f6f7f9;
@@ -6,6 +5,28 @@
   --grau: #5b6470;
   --linie: #e2e5ea;
   --akzent: #1f5fbf;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --hintergrund: #14171a;
+    --flaeche: #1e2328;
+    --text: #e6e8eb;
+    --grau: #9aa4b0;
+    --linie: #2e353c;
+    --akzent: #6ea8fe;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --hintergrund: #14171a;
+  --flaeche: #1e2328;
+  --text: #e6e8eb;
+  --grau: #9aa4b0;
+  --linie: #2e353c;
+  --akzent: #6ea8fe;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -52,3 +73,17 @@ img { max-width: 100%; height: auto; border: 1px solid var(--linie); border-radi
 .sprung { position: absolute; left: -999rem; }
 .sprung:focus { left: 1rem; top: .5rem; background: var(--hintergrund); }
 .nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+nav { align-items: baseline; }
+.theme-knopf {
+  font: inherit;
+  line-height: inherit;
+  color: var(--grau);
+  background: none;
+  border: 1px solid var(--linie);
+  border-radius: 6px;
+  padding: 0 .6rem;
+  cursor: pointer;
+}
+.theme-knopf:hover { border-color: var(--grau); }
+.theme-knopf:focus-visible { outline: 2px solid var(--akzent); outline-offset: 3px; }
