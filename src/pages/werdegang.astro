@@ -1,6 +1,9 @@
 ---
 import Seite from '../layouts/Seite.astro';
 import { ausbildung, zertifikate } from '../data/profil';
+
+const basis = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const mitBasis = (pfad: string) => `${basis}/${pfad.replace(/^\/+/, '')}`.replace(/\/+/g, '/');
 ---
 <Seite titel="Werdegang">
   <h1>Werdegang</h1>
@@ -16,7 +19,11 @@ import { ausbildung, zertifikate } from '../data/profil';
     <h2>Zertifikate und Badges</h2>
     <ul class="liste">
       {zertifikate.map((z) => (
-        <li><h3>{z.titel}</h3><p class="meta">{z.jahr}</p>{z.link && <a href={z.link}>Nachweis ansehen</a>}</li>
+        <li>
+          <h3>{z.titel}</h3>
+          <p class="meta">{z.jahr}</p>
+          {z.link && <a href={mitBasis(z.link)}>Nachweis ansehen</a>}
+        </li>
       ))}
     </ul>
   </section>

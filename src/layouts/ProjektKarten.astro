@@ -1,11 +1,17 @@
 ---
 import { getCollection } from 'astro:content';
-const projekte = (await getCollection('projekte')).sort((a, b) => a.data.reihenfolge - b.data.reihenfolge);
+
+const projekte = (await getCollection('projekte')).sort(
+  (a, b) => a.data.reihenfolge - b.data.reihenfolge
+);
+
+const basis = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const projektHref = (id: string) => `${basis}/projekte/${id}/`.replace(/\/+/g, '/');
 ---
 <ul class="karten">
   {projekte.map(({ id, data }) => (
     <li>
-      <h3><a href={`/projekte/${id}/`}>{data.titel}</a></h3>
+      <h3><a href={projektHref(id)}>{data.titel}</a></h3>
       <p>{data.kurz}</p>
       <ul class="tags">{data.technologien.map((t) => <li>{t}</li>)}</ul>
     </li>

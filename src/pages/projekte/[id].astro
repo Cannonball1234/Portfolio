@@ -8,12 +8,15 @@ export async function getStaticPaths() {
   return projekte.map((projekt) => ({ params: { id: projekt.id }, props: { projekt } }));
 }
 
+const basis = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const projekteHref = `${basis}/projekte/`.replace(/\/+/g, '/');
+
 const { projekt } = Astro.props;
 const { data } = projekt;
 const { Content } = await render(projekt);
 ---
 <Seite titel={data.titel} beschreibung={data.kurz}>
-  <p><a href="/projekte/">← Alle Projekte</a></p>
+  <p><a href={projekteHref}>← Alle Projekte</a></p>
   <h1>{data.titel}</h1>
   <p class="untertitel">{data.kurz}</p>
   <p class="meta">Status: {data.status}</p>

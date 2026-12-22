@@ -2,17 +2,35 @@
 import '../styles/global.css';
 import { profil } from '../data/profil';
 
-interface Props { titel: string; beschreibung?: string }
+interface Props {
+  titel: string;
+  beschreibung?: string;
+}
 const { titel, beschreibung = `Portfolio von ${profil.name}` } = Astro.props;
 
+const basis = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const mitBasis = (pfadZiel: string) => {
+  const bereinigt = pfadZiel.replace(/^\/+/, '');
+  return bereinigt ? `${basis}/${bereinigt}` : `${basis}/`;
+};
+
+const startHref = mitBasis('/');
+const impressumHref = mitBasis('/impressum/');
+const faviconHref = mitBasis('/favicon.svg');
+
 const navigation = [
-  { href: '/', text: 'Start' },
-  { href: '/projekte/', text: 'Projekte' },
-  { href: '/werdegang/', text: 'Werdegang' },
-  { href: '/kontakt/', text: 'Kontakt' },
+  { href: startHref, text: 'Start' },
+  { href: mitBasis('/projekte/'), text: 'Projekte' },
+  { href: mitBasis('/werdegang/'), text: 'Werdegang' },
+  { href: mitBasis('/kontakt/'), text: 'Kontakt' },
 ];
-const pfad = Astro.url.pathname;
-const aktiv = (href: string) => (href === '/' ? pfad === '/' : pfad.startsWith(href));
+
+const normalisiere = (p: string) => (p.endsWith('/') ? p : `${p}/`);
+const pfad = normalisiere(Astro.url.pathname);
+const aktiv = (href: string) => {
+  const ziel = normalisiere(href);
+  return ziel === normalisiere(startHref) ? pfad === ziel : pfad.startsWith(ziel);
+};
 ---
 <!doctype html>
 <html lang="de">
@@ -21,15 +39,18 @@ const aktiv = (href: string) => (href === '/' ? pfad === '/' : pfad.startsWith(h
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={beschreibung} />
     <script is:inline>
-      try { var t = localStorage.getItem('design'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+      try {
+        var t = localStorage.getItem('design');
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
     </script>
     <title>{titel} · {profil.name}</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={faviconHref} type="image/svg+xml" />
   </head>
   <body>
     <a class="sprung" href="#inhalt">Zum Inhalt</a>
     <header class="breite">
-      <a class="name" href="/">{profil.name}</a>
+      <a class="name" href={startHref}>{profil.name}</a>
       <nav aria-label="Hauptnavigation">
         {navigation.map((n) => (
           <a href={n.href} aria-current={aktiv(n.href) ? 'page' : undefined}>{n.text}</a>
@@ -40,26 +61,32 @@ const aktiv = (href: string) => (href === '/' ? pfad === '/' : pfad.startsWith(h
     <main id="inhalt" class="breite"><slot /></main>
     <footer class="breite">
       <span>© {new Date().getFullYear()} {profil.name}</span>
-      <a href="/impressum/">Impressum</a>
+      <a href={impressumHref}>Impressum</a>
     </footer>
-  </body>
+
     <script>
-    const knopf = document.getElementById('theme-knopf')!;
-    const wurzel = document.documentElement;
-    const istDunkel = () =>
-      wurzel.dataset.theme
-        ? wurzel.dataset.theme === 'dark'
-        : matchMedia('(prefers-color-scheme: dark)').matches;
-    const beschriften = () => {
-      knopf.textContent = istDunkel() ? 'Hell' : 'Dunkel';
-      knopf.setAttribute('aria-label', istDunkel() ? 'Helles Design einschalten' : 'Dunkles Design einschalten');
-    };
-    knopf.addEventListener('click', () => {
-      const neu = istDunkel() ? 'light' : 'dark';
-      wurzel.dataset.theme = neu;
-      try { localStorage.setItem('design', neu); } catch (e) {}
+      const knopf = document.getElementById('theme-knopf')!;
+      const wurzel = document.documentElement;
+      const istDunkel = () =>
+        wurzel.dataset.theme
+          ? wurzel.dataset.theme === 'dark'
+          : matchMedia('(prefers-color-scheme: dark)').matches;
+      const beschriften = () => {
+        knopf.textContent = istDunkel() ? 'Hell' : 'Dunkel';
+        knopf.setAttribute(
+          'aria-label',
+          istDunkel() ? 'Helles Design einschalten' : 'Dunkles Design einschalten'
+        );
+      };
+      knopf.addEventListener('click', () => {
+        const neu = istDunkel() ? 'light' : 'dark';
+        wurzel.dataset.theme = neu;
+        try {
+          localStorage.setItem('design', neu);
+        } catch (e) {}
+        beschriften();
+      });
       beschriften();
-    });
-    beschriften();
-  </script>
+    </script>
+  </body>
 </html>
