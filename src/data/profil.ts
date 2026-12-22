@@ -16,7 +16,7 @@ export const profil = {
 
 export const ausbildung = [
   {
-    zeitraum: '2022 - 2026',
+    zeitraum: '2022 - 2027',
     titel: 'HTL Saalfelden/Pongau',
     details: 'Schwerpunkt Informatik mit der Matura als Abschluss.',
   },
