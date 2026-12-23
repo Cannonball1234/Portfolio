@@ -6,7 +6,7 @@ export const profil = {
     'Zurzeit bin ich Schüler an der HTL Pongau im Zweig Informatik. Ich interessiere mich für die Bereiche Softwareentwicklung, Cybersecurity und künstliche Intelligenz. In meiner Freizeit lese ich gerne Fachbücher zu allerlei Themen, programmiere kleine Projekte und beschäftige mich mit neuen Technologien.',
   ],
   ziele: [
-    'Die Welt der Informatikhat sich in den letzten Jahren stark verändert. Damit ich mich in der Zukunft gut aufstellen kann, möchte ich mich in den bereits genannten Bereichen vertiefen.',
+    'Die Welt der Informatik hat sich in den letzten Jahren stark verändert. Damit ich mich in der Zukunft gut aufstellen kann, möchte ich mich in den bereits genannten Bereichen vertiefen.',
   ],
   wohnort: 'Saalfelden am Steinernen Meer, Österreich',
   // Leere Zeichenfolge = Eintrag wird nicht angezeigt
